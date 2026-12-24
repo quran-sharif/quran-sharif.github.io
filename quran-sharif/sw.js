@@ -1,46 +1,43 @@
-// Quran app — offline shell and audio cache.
-const SHELL = 'quran-shell-v1';
-const AUDIO = 'quran-audio-v1';
-const SHELL_FILES = ['./', './index.html', './manifest.json', './dl.js', './dl.css',
-  './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
+/* Retired. The Sharif Quran app used to be served from this path.
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
-});
+   This URL used to be the service worker for the app at /quran-sharif/. The app now
+   lives on https://rokaya-apps.github.io/quran-sharif/ with its own worker and its own
+   cache keys, and this old address is a redirect. Devices that opened the old
+   app still hold this worker and its cached files, so this one takes the scope
+   once, deletes only the entries that belong to the old app at /quran-sharif/,
+   drops the registration and gets out of the way. Cross-origin entries are
+   left alone. It has no fetch handler, so every request goes straight to the
+   network, which serves the redirect page. */
+var PREFIXES = ['/quran-sharif/'];
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== SHELL && k !== AUDIO && k.startsWith('quran-')).map((k) => caches.delete(k)));
-    await self.clients.claim();
-  })());
-});
+self.addEventListener('install', function () { self.skipWaiting(); });
 
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  const isAudio = /\.m4a$/.test(url.pathname);
-  // the first-run downloader stores the file itself; do not cache it twice
-  if (url.searchParams.has('dl')) { e.respondWith(fetch(req)); return; }
-  e.respondWith((async () => {
-    const cacheName = isAudio ? AUDIO : SHELL;
-    const cache = await caches.open(cacheName);
-    const hit = await cache.match(req, { ignoreSearch: true });
-    if (hit) return hit;
+self.addEventListener('activate', function (event) {
+  event.waitUntil((async function () {
+    var removed = 0;
     try {
-      const res = await fetch(req);
-      if (res && res.ok && (isAudio || url.origin === self.location.origin)) {
-        cache.put(req, res.clone());
+      var names = await caches.keys();
+      for (var n = 0; n < names.length; n++) {
+        var c = await caches.open(names[n]);
+        var reqs = await c.keys();
+        for (var r = 0; r < reqs.length; r++) {
+          var req = reqs[r];
+          if (req.url.indexOf(self.location.origin) !== 0) continue;
+          var p = new URL(req.url).pathname;
+          var hit = false;
+          for (var k = 0; k < PREFIXES.length; k++) if (p.indexOf(PREFIXES[k]) === 0) hit = true;
+          if (!hit) continue;
+          try { if (await c.delete(req)) removed++; } catch (e) {}
+        }
       }
-      return res;
-    } catch (err) {
-      if (req.mode === 'navigate') {
-        const shell = await caches.open(SHELL);
-        const page = await shell.match('./index.html');
-        if (page) return page;
-      }
-      return new Response('', { status: 504, statusText: 'offline' });
+    } catch (e) {}
+    try { await self.clients.claim(); } catch (e) {}
+    try { await self.registration.unregister(); } catch (e) {}
+    /* Only reload when something was actually cleared: a second visit
+       registers this worker again, finds nothing, and must not navigate. */
+    if (removed) {
+      var clients = await self.clients.matchAll({ type: 'window' });
+      clients.forEach(function (c) { try { c.navigate(c.url); } catch (e) {} });
     }
   })());
 });

@@ -1,57 +1,43 @@
-/* Offline shell for the home-screen web app. Audio lives in its own cache
-   (nafis-audio-v1) and is never touched here. */
-const SHELL = 'nafis-shell-v3';
-const FILES = [
-  './',
-  'index.html',
-  'style.css',
-  'ios.css',
-  'app.js',
-  'data.js',
-  'web.js',
-  'manifest.webmanifest',
-  'fonts/Amiri-Regular.ttf',
-  'fonts/Amiri-Bold.ttf',
-  'fonts/Almarai-Regular.ttf',
-  'fonts/Almarai-Bold.ttf',
-  'img/mark.png',
-  'img/illus-quran.png',
-  'img/illus-headphones.png',
-  'img/illus-mushaf.png',
-  'img/illus-rugs.png',
-  'img/illus-scroll.png',
-  'img/illus-pencil.png',
-  'icons/icon-180.png',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/icon-maskable-512.png'
-];
+/* Retired. The Nafis Quran app used to be served from this path.
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
-});
+   This URL used to be the service worker for the app at /quran-nafis/. The app now
+   lives on https://rokaya-apps.github.io/quran-nafis/ with its own worker and its own
+   cache keys, and this old address is a redirect. Devices that opened the old
+   app still hold this worker and its cached files, so this one takes the scope
+   once, deletes only the entries that belong to the old app at /quran-nafis/ and the /__audio/ keys it kept for its downloaded surahs,
+   drops the registration and gets out of the way. Cross-origin entries are
+   left alone. It has no fetch handler, so every request goes straight to the
+   network, which serves the redirect page. */
+var PREFIXES = ['/quran-nafis/', '/__audio/'];
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      /* only this app's caches: the same origin also hosts the other two apps */
-      Promise.all(keys.filter((k) => k !== SHELL && k !== 'nafis-audio-v1' && k.indexOf('nafis-') === 0).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
+self.addEventListener('install', function () { self.skipWaiting(); });
 
-self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET') return;
-  if (url.origin !== location.origin) return;            // CDN audio goes straight to the network
-  if (url.pathname.startsWith('/__audio/')) return;      // handled by the Cache API only
-  e.respondWith(
-    caches.match(e.request).then((hit) =>
-      hit || fetch(e.request).then((res) => {
-        const copy = res.clone();
-        caches.open(SHELL).then((c) => c.put(e.request, copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match('index.html'))
-    )
-  );
+self.addEventListener('activate', function (event) {
+  event.waitUntil((async function () {
+    var removed = 0;
+    try {
+      var names = await caches.keys();
+      for (var n = 0; n < names.length; n++) {
+        var c = await caches.open(names[n]);
+        var reqs = await c.keys();
+        for (var r = 0; r < reqs.length; r++) {
+          var req = reqs[r];
+          if (req.url.indexOf(self.location.origin) !== 0) continue;
+          var p = new URL(req.url).pathname;
+          var hit = false;
+          for (var k = 0; k < PREFIXES.length; k++) if (p.indexOf(PREFIXES[k]) === 0) hit = true;
+          if (!hit) continue;
+          try { if (await c.delete(req)) removed++; } catch (e) {}
+        }
+      }
+    } catch (e) {}
+    try { await self.clients.claim(); } catch (e) {}
+    try { await self.registration.unregister(); } catch (e) {}
+    /* Only reload when something was actually cleared: a second visit
+       registers this worker again, finds nothing, and must not navigate. */
+    if (removed) {
+      var clients = await self.clients.matchAll({ type: 'window' });
+      clients.forEach(function (c) { try { c.navigate(c.url); } catch (e) {} });
+    }
+  })());
 });
