@@ -1,46 +1,13 @@
-// Quran app — offline shell and audio cache.
-const SHELL = 'quran-shell-v1';
-const AUDIO = 'quran-audio-v1';
-const SHELL_FILES = ['./', './index.html', './manifest.json', './dl.js', './dl.css',
-  './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
+/* Retired. This URL used to be the Quran app's service worker at the domain
+   root. The app now lives at /quran/ with its own worker, and the root is a
+   chooser page that needs no offline cache. This worker exists only to take
+   over the old root registration once, drop it, and get out of the way. */
+self.addEventListener('install', () => self.skipWaiting());
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
-});
-
-self.addEventListener('activate', (e) => {
-  e.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== SHELL && k !== AUDIO).map((k) => caches.delete(k)));
-    await self.clients.claim();
-  })());
-});
-
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  const isAudio = /\.m4a$/.test(url.pathname);
-  // the first-run downloader stores the file itself; do not cache it twice
-  if (url.searchParams.has('dl')) { e.respondWith(fetch(req)); return; }
-  e.respondWith((async () => {
-    const cacheName = isAudio ? AUDIO : SHELL;
-    const cache = await caches.open(cacheName);
-    const hit = await cache.match(req, { ignoreSearch: true });
-    if (hit) return hit;
-    try {
-      const res = await fetch(req);
-      if (res && res.ok && (isAudio || url.origin === self.location.origin)) {
-        cache.put(req, res.clone());
-      }
-      return res;
-    } catch (err) {
-      if (req.mode === 'navigate') {
-        const shell = await caches.open(SHELL);
-        const page = await shell.match('./index.html');
-        if (page) return page;
-      }
-      return new Response('', { status: 504, statusText: 'offline' });
-    }
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    try { await self.registration.unregister(); } catch (e) {}
+    const clients = await self.clients.matchAll({ type: 'window' });
+    clients.forEach((c) => { try { c.navigate(c.url); } catch (e) {} });
   })());
 });
