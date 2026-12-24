@@ -1,0 +1,17 @@
+/* iPhone: keep the fixed bars clear of the notch and the home indicator. */
+:root{
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+  --top-h:calc(208px + var(--sat));
+  --player-h:calc(186px + var(--sab));
+}
+.topbar{top:var(--sat)}
+.toolbar,.selbar{top:calc(72px + var(--sat))}
+.searchbar{top:calc(124px + var(--sat))}
+.strip{top:calc(172px + var(--sat))}
+body.selecting .strip{top:calc(124px + var(--sat))}
+body.mp3 .scroll{padding-top:calc(236px + var(--sat))}
+body.selecting .scroll{padding-top:calc(160px + var(--sat))}
+.player{padding-bottom:var(--sab)}
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:auto;user-select:auto}

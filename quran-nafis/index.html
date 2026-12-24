@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF4E6">
+<title>القرآن — أحمد النفيس</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ios.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="القرآن">
+<meta name="application-name" content="القرآن">
+<meta name="robots" content="noindex, nofollow, noarchive">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="mark" src="img/mark.png" alt="">
+    <div class="titles">
+      <div class="eyebrow" data-i18n="eyebrow">القرآن الكريم</div>
+      <h1 class="sheikh" data-i18n="sheikh">أحمد النفيس</h1>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="lang" id="langBtn" type="button" aria-label="اللغة">EN</button>
+    <button class="info" id="infoBtn" type="button" aria-label="معلومات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 10.6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="7.7" r="1.05" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="toolbar" id="toolbar">
+  <button class="tb" id="playAllBtn" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4 17 12 8 18.6Z" fill="currentColor"/><path d="M19.4 5v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span data-i18n="playAll">تشغيل الكل</span>
+  </button>
+  <button class="tb" id="dlAllBtn" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7.6 9.8 12 14.2l4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 19h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span data-i18n="dlAll">تنزيل الكل</span>
+  </button>
+  <button class="tb" id="selectBtn" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5 7 10l4.4-4.4M4.5 16.5 7 19l4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8h6M14 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span data-i18n="select">اختيار</span>
+  </button>
+</div>
+
+<div class="selbar" id="selbar" hidden>
+  <div class="selcount"><span id="selCount">٠</span> <span data-i18n="selected">محددة</span></div>
+  <div class="selactions">
+    <button class="tb primary" id="playSelBtn" type="button" data-i18n="playSelected">تشغيل المختارة</button>
+    <button class="tb" id="cancelSelBtn" type="button" data-i18n="cancel">إلغاء</button>
+  </div>
+</div>
+
+<div class="searchbar" id="searchBar">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.7 15.7 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  <input id="qInput" type="text" autocomplete="off" spellcheck="false" aria-label="بحث" placeholder="ابحث باسم السورة أو رقمها" data-i18n-ph="searchPh">
+  <button class="qclear" id="qClear" type="button" aria-label="مسح" hidden>×</button>
+</div>
+
+<div class="strip" id="strip">
+  <div class="used">٠ من ١١٤</div>
+  <button class="wifi" id="wifiSw" type="button" aria-pressed="true">
+    <span class="sw"></span><span data-i18n="wifi">واي فاي فقط</span>
+  </button>
+  <div class="note" id="note" hidden></div>
+</div>
+
+<main class="scroll" id="scroll">
+  <div class="autoline" id="autoLine" hidden>
+    <span class="altext" id="alText"></span>
+    <button class="albtn" id="alBtn" type="button"></button>
+  </div>
+  <div class="empty" id="emptyDl" hidden>
+    <img src="img/illus-quran.png" alt="">
+    <p data-i18n="emptyDl">لم تنزّل شيئًا بعد. نزّل ما تحب سماعه وستبقى السور على هاتفك.</p>
+  </div>
+  <ul class="list" id="list"></ul>
+  <div class="nores" id="noRes" data-i18n="noRes" hidden>لا توجد سورة بهذا الاسم أو الرقم</div>
+  <footer class="colophon">
+    <img class="mark small" src="img/mark.png" alt="">
+    <div class="credit">تصميم: رقية هندي</div>
+    <div class="credit-sub" data-i18n="colophon">تلاوة الشيخ أحمد النفيس · الصوت من mp3quran.net</div>
+  </footer>
+</main>
+
+<section class="player" id="player" aria-label="المشغّل">
+  <div class="p-idle" id="pIdle" hidden>
+    <img src="img/illus-headphones.png" alt="">
+    <span data-i18n="idleLine">لم تبدأ التلاوة بعد</span>
+  </div>
+  <div class="p-live" id="pLive">
+  <div class="p-head">
+    <div class="p-name" id="pName">الفاتحة</div>
+    <div class="p-time"><span id="tNow">00:00</span> <span class="slash">/</span> <span id="tAll">00:00</span></div>
+  </div>
+  <div class="scrub" id="scrub" role="slider" aria-label="موضع التشغيل" tabindex="0">
+    <div class="scrub-track"><div class="scrub-fill" id="fill"></div><div class="scrub-knob" id="knob"></div></div>
+  </div>
+  <div class="p-controls">
+    <button class="ctrl" id="queueBtn" type="button" aria-label="القائمة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h10M4 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17.5 13.4v5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17.5 13.2 20.6 12v6.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="queue">القائمة</span>
+    </button>
+    <button class="ctrl" id="prevBtn" type="button" aria-label="السابق">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6.2 9.6 12 18 17.8Z" fill="currentColor"/><path d="M6 5v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <button class="play" id="playBtn" type="button" aria-label="تشغيل">
+      <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2 19 12 8 18.8Z" fill="currentColor"/></svg>
+      <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7.2" y="5" width="3.6" height="14" rx="1.4" fill="currentColor"/><rect x="13.2" y="5" width="3.6" height="14" rx="1.4" fill="currentColor"/></svg>
+    </button>
+    <button class="ctrl" id="nextBtn" type="button" aria-label="التالي">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.2 14.4 12 6 17.8Z" fill="currentColor"/><path d="M18 5v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="hint" id="hint"></div>
+  </div>
+</section>
+
+<div class="toast" id="toast" hidden></div>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-scrim" id="scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-grab"></div>
+    <h2 class="sheet-title" data-i18n="about">عن التطبيق</h2>
+    <img class="sheet-art" src="img/illus-mushaf.png" alt="">
+    <div class="sheet-body">
+      <p><span data-i18n="k_reciter">التلاوة</span>: <strong>الشيخ أحمد النفيس</strong></p>
+      <p><span data-i18n="k_audio">الصوت</span>: mp3quran.net — مسموح بإعادة الاستخدام مع الإسناد.</p>
+      <div class="row-art">
+        <p><span data-i18n="k_offline">بدون إنترنت</span>: <span data-i18n="v_offline">التلاوات تُنزَّل مرة واحدة وتُحفظ في الهاتف، ثم تعمل بدون أي اتصال.</span></p>
+        <img src="img/illus-scroll.png" alt="">
+      </div>
+      <p><span data-i18n="k_fonts">الخطوط</span>: Amiri و Almarai (رخصة OFL).</p>
+      <p class="sheet-hint" data-i18n="keepHint">اضغط مطوّلًا على أي سورة لتُحفظ دائمًا على الهاتف.</p>
+      <p class="sheet-credit">تصميم: رقية هندي</p>
+      <p class="sheet-credit-en">Designed by Rokaya Hendy</p>
+    </div>
+    <button class="sheet-close" id="sheetClose" type="button" data-i18n="close">إغلاق</button>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="qWrap" hidden>
+  <div class="sheet-scrim" id="qScrim"></div>
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <h2 class="sheet-title" data-i18n="queueTitle">قائمة التشغيل</h2>
+    <ul class="qlist" id="qList"></ul>
+    <div class="qempty" id="qEmpty" hidden>
+      <img src="img/illus-rugs.png" alt="">
+      <span data-i18n="qEmpty">القائمة فارغة</span>
+    </div>
+    <button class="sheet-close" id="qClose" type="button" data-i18n="close">إغلاق</button>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="cfWrap" hidden>
+  <div class="sheet-scrim"></div>
+  <div class="sheet small">
+    <div class="sheet-grab"></div>
+    <h2 class="sheet-title" id="cfTitle"></h2>
+    <p class="sheet-note" id="cfBody"></p>
+    <button class="sheet-close" id="cfOk" type="button"></button>
+    <button class="sheet-close ghost" id="cfCancel" type="button" data-i18n="cancel">إلغاء</button>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="mdWrap" hidden>
+  <div class="sheet-scrim"></div>
+  <div class="sheet small">
+    <div class="sheet-grab"></div>
+    <h2 class="sheet-title">بيانات الجوال</h2>
+    <p class="sheet-note">أنت على بيانات الجوال. تنزيل <strong id="mdSize"></strong> سيستهلك من باقتك.</p>
+    <button class="sheet-close" id="mdOk" type="button">متابعة التنزيل</button>
+    <button class="sheet-close ghost" id="mdCancel" type="button" data-i18n="cancel">إلغاء</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="web.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

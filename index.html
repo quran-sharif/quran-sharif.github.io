@@ -34,10 +34,11 @@
   .ic{flex:0 0 auto;width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center}
   .ic svg{width:32px;height:32px;display:block}
   .quran .ic{background:linear-gradient(180deg,#E8F7EC,#CFEEDB)}
+  .nafis .ic{background:linear-gradient(180deg,#FDF3DE,#F2E3C4)}
   .adhkar .ic{background:linear-gradient(180deg,#FFE9C7,#FFD79A)}
   .txt{flex:1 1 auto;min-width:0}
-  .txt b{display:block;font-size:20px;font-weight:800;line-height:1.35}
-  .txt small{display:block;margin-top:5px;font-size:13px;color:var(--dim);line-height:1.6}
+  .txt b{display:block;font-size:18.5px;font-weight:800;line-height:1.4}
+  .txt small{display:block;margin-top:6px;font-size:13px;color:var(--dim);line-height:1.6}
   .chev{flex:0 0 auto;font-size:24px;color:#D9B98A;line-height:1}
   footer{margin-top:12px;text-align:center;font-size:12px;color:#A8947E}
 </style>
@@ -47,7 +48,7 @@
   <h1>تطبيقاتي</h1>
   <p class="sub">اختاري اللي تحبي تفتحيه</p>
 
-  <a class="card quran" href="quran/">
+  <a class="card quran" href="quran-sharif/">
     <span class="ic" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="#1B6B3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 6.5C10.2 5.2 7.6 4.7 4.5 4.9v12.6c3.1-.2 5.7.3 7.5 1.6 1.8-1.3 4.4-1.8 7.5-1.6V4.9c-3.1-.2-5.7.3-7.5 1.6z"/>
@@ -55,8 +56,23 @@
       </svg>
     </span>
     <span class="txt">
-      <b>القرآن الكريم</b>
-      <small>الشيخ شريف مصطفى — تلاوات كاملة</small>
+      <b>القرآن الكريم — الشيخ شريف مصطفى</b>
+      <small>تلاوات كاملة</small>
+    </span>
+    <span class="chev" aria-hidden="true">‹</span>
+  </a>
+
+  <a class="card nafis" href="quran-nafis/">
+    <span class="ic" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#B98A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5.2" y="3.4" width="13.6" height="17.2" rx="2.4"/>
+        <path d="M8.6 3.4v17.2"/>
+        <path d="M15.1 9.1a3.1 3.1 0 1 0 0 5.1 3.6 3.6 0 1 1 0-5.1z" fill="#B98A45" stroke="none"/>
+      </svg>
+    </span>
+    <span class="txt">
+      <b>القرآن الكريم — الشيخ أحمد النفيس</b>
+      <small>١١٤ سورة</small>
     </span>
     <span class="chev" aria-hidden="true">‹</span>
   </a>
@@ -84,7 +100,8 @@
     /* The old app lived at the root of this domain and left a service worker
        (scope "/") that served its cached page for every root visit. Remove just
        that one, so this chooser is what the root shows. The apps' own workers
-       at /quran/ and /adhkar/ keep their scope, their caches and their offline. */
+       at /quran-sharif/, /quran-nafis/ and /adhkar/ keep their scope, their
+       caches and their offline. */
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function (rs) {
         return Promise.all(rs.filter(function (r) {

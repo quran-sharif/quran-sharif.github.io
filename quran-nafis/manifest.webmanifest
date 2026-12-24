@@ -1,0 +1,18 @@
+{
+  "name": "القرآن — أحمد النفيس",
+  "short_name": "القرآن",
+  "description": "القرآن الكريم بتلاوة الشيخ أحمد النفيس",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./?src=homescreen",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF4E6",
+  "theme_color": "#FBF4E6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
